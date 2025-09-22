@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Breakthroughs Activity - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .state-selector {
+            margin-bottom: 20px;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #bdc3c7;
+            border-radius: 5px;
+            background-color: white;
+            color: #2c3e50;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #27ae60;
+            box-shadow: 0 0 5px rgba(39, 174, 96, 0.3);
+        }
+        
+        .standards-content {
+            display: none;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .standards-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .standard-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .standard-header {
+            background: #e9ecef;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .standard-header:hover {
+            background: #dee2e6;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .coverage-badge {
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .full-coverage {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .partial-coverage {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .related-coverage {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .standard-details {
+            padding: 15px;
+            display: none;
+        }
+        
+        .standard-details.expanded {
+            display: block;
+        }
+        
+        .expand-icon {
+            transition: transform 0.3s;
+        }
+        
+        .expand-icon.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+            font-style: italic;
+            color: #6c757d;
+        }
+        
+        .alignment-explanation {
+            color: #495057;
+        }
+        
+        .no-standards {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Scientific Breakthroughs: From Discovery to Societal Impact</h1>
+        <p>Standards Alignment Tool</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p><strong>Primary Target:</strong> Mississippi FB.1.2 & FB.1.3 - Trace historical development of scientific ideas through timelines and analyze how scientific enterprise relates to society and classic inventions.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                <div>Foundations Biology</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                <div>3-4 weeks (collaborative project)</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Activity Type</div>
+                <div>Team Research & Timeline Creation with Individual Roles</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                <div>Scientific history, discovery timelines, science-society connections, research skills</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <div class="state-selector">
+            <label for="stateSelect"><strong>Select Your State Standards:</strong></label>
+            <select id="stateSelect" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="mississippi">Mississippi Science Standards</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+                <option value="california">California Science Standards</option>
+                <option value="florida">Florida Standards</option>
+                <option value="newyork">New York State Learning Standards</option>
+                <option value="virginia">Virginia Standards of Learning</option>
+                <option value="northcarolina">North Carolina Essential Standards</option>
+            </select>
+        </div>
+
+        <div id="standards-container">
+            <div class="no-standards">
+                <p>Select a state above to view relevant standards alignments.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: [
+                {
+                    code: "FB.1.2",
+                    title: "Historical Development of Scientific Ideas",
+                    description: "Trace and model the historical development of scientific ideas and theories (e.g., creation of the evolution/natural selection, endosymbiosis) through the development of a timeline.",
+                    coverage: "full",
+                    alignment: "This activity directly implements FB.1.2 by requiring students to create detailed timelines tracing the historical development of major biological discoveries from early ideas through modern applications, showing how scientific theories evolved through multiple contributors over time."
+                },
+                {
+                    code: "FB.1.3",
+                    title: "Scientific Enterprise and Society",
+                    description: "Research, analyze, explain, and communicate how scientific enterprise relates to society and classic inventions (e.g., microscope, blood typing, gel electrophoresis equipment, DNA sequencing technology).",
+                    coverage: "full",
+                    alignment: "Students research and analyze the societal connections of classic biological inventions, examining how scientific enterprise (funding, institutions, collaboration) enabled discoveries and how these discoveries transformed society through medical, agricultural, and technological applications."
+                },
+                {
+                    code: "FB.1.1",
+                    title: "Scientific Method and Inquiry",
+                    description: "Apply scientific methodology to biological investigations and communicate findings effectively.",
+                    coverage: "partial",
+                    alignment: "Students apply research methodology to investigate historical scientific discoveries, evaluate source credibility, and communicate findings through collaborative presentations and visual timelines."
+                },
+                {
+                    code: "FB.1.4",
+                    title: "Science Communication",
+                    description: "Use appropriate scientific language and communication methods to share research findings.",
+                    coverage: "partial",
+                    alignment: "Students develop scientific communication skills through timeline creation, team presentations, and peer collaboration, learning to explain complex historical developments in accessible ways."
+                }
+            ],
+            ngss: [
+                {
+                    code: "HS-ETS1-1",
+                    title: "Engineering Design Criteria",
+                    description: "Analyze major global challenges and specify criteria and constraints for solutions that account for societal needs and wants.",
+                    coverage: "related",
+                    alignment: "While focused on historical rather than contemporary challenges, students analyze how past scientific discoveries addressed societal needs and understand how modern scientific enterprise continues to tackle global challenges."
+                },
+                {
+                    code: "HS-LS1-1",
+                    title: "Systems and System Models",
+                    description: "Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins which carry out the essential functions of life.",
+                    coverage: "partial",
+                    alignment: "Students investigating DNA discovery topics construct explanations of how DNA structure understanding developed historically, connecting past discoveries to modern molecular biology applications."
+                },
+                {
+                    code: "HS-ETS1-3",
+                    title: "Solution Evaluation",
+                    description: "Evaluate solutions based on prioritized criteria and trade-offs that account for a range of constraints.",
+                    coverage: "related",
+                    alignment: "Students evaluate how historical scientists made decisions about research directions and how societal factors influenced the development and acceptance of scientific discoveries."
+                }
+            ],
+            texas: [
+                {
+                    code: "BIO.3(F)",
+                    title: "Scientific History and Development",
+                    description: "Research and describe the history of biology and contributions of scientists to biological concepts.",
+                    coverage: "full",
+                    alignment: "Students research and describe the historical development of major biological discoveries, documenting contributions of multiple scientists and how their work built upon previous research to create modern understanding."
+                },
+                {
+                    code: "BIO.1(A)",
+                    title: "Scientific Investigation",
+                    description: "Demonstrate safe practices during laboratory and field investigations and communicate findings through various methods.",
+                    coverage: "partial",
+                    alignment: "Students conduct systematic research investigations into scientific history, evaluate sources for credibility, and communicate findings through collaborative timelines and presentations."
+                },
+                {
+                    code: "BIO.2(G)",
+                    title: "Science and Society",
+                    description: "Analyze and evaluate how science and society influence each other.",
+                    coverage: "full",
+                    alignment: "Students analyze how societal factors influenced scientific discoveries and how biological breakthroughs transformed society through medical advances, technological innovations, and changed understanding of life processes."
+                }
+            ],
+            california: [
+                {
+                    code: "HS-LS1-1",
+                    title: "Molecular Biology Foundations",
+                    description: "Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins.",
+                    coverage: "partial",
+                    alignment: "Students exploring DNA discovery topics construct explanations of how understanding of molecular biology developed historically, connecting Watson-Crick discoveries to modern protein synthesis knowledge."
+                },
+                {
+                    code: "HS-ETS1-1",
+                    title: "Global Challenge Analysis",
+                    description: "Analyze major global challenges and specify criteria for solutions that account for societal needs.",
+                    coverage: "related",
+                    alignment: "Students analyze how historical scientific discoveries addressed major challenges of their time periods and understand how scientific enterprise continues to address contemporary global challenges."
+                },
+                {
+                    code: "History-Social Science Standards",
+                    title: "Historical Research and Analysis",
+                    description: "Students analyze cause-and-effect relationships and multiple perspectives in historical developments.",
+                    coverage: "partial",
+                    alignment: "Students develop historical analysis skills by examining cause-and-effect relationships in scientific discoveries and considering multiple perspectives on how science and society interact."
+                }
+            ],
+            florida: [
+                {
+                    code: "SC.912.N.2.1",
+                    title: "Science as Human Endeavor",
+                    description: "Identify what is science, what clearly is not science, and what superficially resembles science.",
+                    coverage: "partial",
+                    alignment: "Students develop understanding of scientific methodology by examining how historical discoveries followed scientific processes and distinguish between legitimate scientific investigations and pseudoscience."
+                },
+                {
+                    code: "SC.912.N.2.4",
+                    title: "Science and Society Interactions",
+                    description: "Explain that science knowledge serves as the basis for making informed decisions at the community, state, national, and global levels.",
+                    coverage: "full",
+                    alignment: "Students examine how historical scientific discoveries provided knowledge bases for societal decisions and continue to inform modern policy and technological choices in medicine, agriculture, and biotechnology."
+                },
+                {
+                    code: "SC.912.N.3.1",
+                    title: "Scientific Knowledge Development",
+                    description: "Explain that a scientific theory is a well-supported and widely accepted explanation and that scientific knowledge is durable but subject to change.",
+                    coverage: "full",
+                    alignment: "Students trace how scientific theories developed over time through multiple contributors, showing how knowledge built upon previous work while remaining open to revision based on new evidence."
+                }
+            ],
+            newyork: [
+                {
+                    code: "HS-LS1-1",
+                    title: "Molecular Biology Understanding",
+                    description: "Construct explanations based on evidence for how biological molecules determine the structure and function of cells.",
+                    coverage: "partial",
+                    alignment: "Students researching molecular biology topics construct explanations of how understanding of biological molecules developed historically through key discoveries and technological advances."
+                },
+                {
+                    code: "HS-ETS1-1",
+                    title: "Engineering Design and Society",
+                    description: "Analyze major global challenges and specify criteria for solutions that account for societal needs and wants.",
+                    coverage: "related",
+                    alignment: "Students analyze how historical scientific discoveries addressed major societal challenges and understand how modern scientific enterprise applies similar approaches to contemporary global problems."
+                },
+                {
+                    code: "Social Studies Standards",
+                    title: "Historical Research and Evidence",
+                    description: "Students gather, analyze, and organize information from multiple sources to develop understanding of historical events and processes.",
+                    coverage: "partial",
+                    alignment: "Students develop historical research skills by gathering information from primary and secondary sources, analyzing historical evidence, and organizing findings into coherent timelines and presentations."
+                }
+            ],
+            virginia: [
+                {
+                    code: "BIO.1",
+                    title: "Scientific Investigation and Nature of Science",
+                    description: "The student will demonstrate an understanding of scientific reasoning, logic, and the nature of science by planning and conducting investigations.",
+                    coverage: "partial",
+                    alignment: "Students conduct systematic investigations into the history of scientific discoveries, apply reasoning skills to evaluate historical evidence, and understand how scientific knowledge develops through collaborative inquiry."
+                },
+                {
+                    code: "BIO.9",
+                    title: "History and Impact of Biotechnology",
+                    description: "The student will investigate and understand the principles of biotechnology and their applications.",
+                    coverage: "full",
+                    alignment: "Students investigate the historical development of biotechnology applications, tracing discoveries from basic biological principles through modern medical and agricultural applications, connecting historical breakthroughs to contemporary biotechnology."
+                },
+                {
+                    code: "WHII.1",
+                    title: "Historical Skills and Research",
+                    description: "The student will improve skills in historical research and geographical analysis.",
+                    coverage: "related",
+                    alignment: "Students develop historical research skills applicable across disciplines, learning to analyze primary sources, construct timelines, and understand how ideas develop over time through multiple contributors."
+                }
+            ],
+            northcarolina: [
+                {
+                    code: "Bio.1.1",
+                    title: "Scientific Inquiry and Investigation",
+                    description: "Understand the relationship between the processes and concepts of biological sciences.",
+                    coverage: "partial",
+                    alignment: "Students understand how biological concepts developed through historical scientific processes, examining how past investigations led to current understanding and continue to guide modern research directions."
+                },
+                {
+                    code: "Bio.1.2",
+                    title: "Science and Society Connections",
+                    description: "Analyze how biological concepts relate to everyday life and career choices.",
+                    coverage: "full",
+                    alignment: "Students analyze how historical biological discoveries continue to relate to everyday life through medical treatments, agricultural practices, and career opportunities in biotechnology and related fields."
+                },
+                {
+                    code: "AH1.H.1.3",
+                    title: "Historical Analysis and Interpretation",
+                    description: "Use primary and secondary sources to analyze various historical perspectives.",
+                    coverage: "partial",
+                    alignment: "Students use primary and secondary sources to analyze different perspectives on scientific discoveries, understanding how cultural, social, and political factors influenced the development and acceptance of scientific ideas."
+                }
+            ]
+        };
+
+        function showStandards() {
+            const select = document.getElementById('stateSelect');
+            const container = document.getElementById('standards-container');
+            const selectedState = select.value;
+            
+            if (!selectedState) {
+                container.innerHTML = '<div class="no-standards"><p>Select a state above to view relevant standards alignments.</p></div>';
+                return;
+            }
+            
+            const standards = standardsData[selectedState];
+            if (!standards || standards.length === 0) {
+                container.innerHTML = '<div class="no-standards"><p>No standards data available for this state.</p></div>';
+                return;
+            }
+            
+            let html = '<div class="standards-content active">';
+            
+            standards.forEach((standard, index) => {
+                const badgeClass = `${standard.coverage}-coverage`;
+                const badgeText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-header" onclick="toggleStandard(${index})">
+                            <div>
+                                <span class="standard-code">${standard.code}</span>
+                                <span> - ${standard.title}</span>
+                            </div>
+                            <div>
+                                <span class="coverage-badge ${badgeClass}">${badgeText}</span>
+                                <span class="expand-icon" id="icon-${index}">▼</span>
+                            </div>
+                        </div>
+                        <div class="standard-details" id="details-${index}">
+                            <div class="standard-description">${standard.description}</div>
+                            <div class="alignment-explanation"><strong>Alignment:</strong> ${standard.alignment}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        function toggleStandard(index) {
+            const details = document.getElementById(`details-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            
+            if (details.classList.contains('expanded')) {
+                details.classList.remove('expanded');
+                icon.classList.remove('rotated');
+            } else {
+                details.classList.add('expanded');
+                icon.classList.add('rotated');
+            }
+        }
+    </script>
+</body>
+</html>
